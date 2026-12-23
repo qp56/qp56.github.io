@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Darf ich bei euch im Bett schlafen?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jemand will sich mit dir einen Hund teilen. Miso wartet an der Tür.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#8984e9">
+<meta property="og:title" content="Darf ich bei euch im Bett schlafen?">
+<meta property="og:description" content="Jemand will sich mit dir einen Hund teilen. Miso wartet an der Tür.">
+<meta property="og:image" content="https://qp56.github.io/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../bilder/symbol.png"><link rel="apple-touch-icon" href="../bilder/symbol.png">
+<link rel="stylesheet" href="../stil.css">
+</head>
+<body>
+<main>
+<div class="stage" aria-hidden="true">
+<div class="name"><i style="--l:url(../bilder/M.webp);left:12.22%;width:25.83%"></i><i style="--l:url(../bilder/I.webp);left:40.65%;width:7.13%"></i><i style="--l:url(../bilder/S.webp);left:49.63%;width:18.33%"></i><i style="--l:url(../bilder/O.webp);left:69.17%;width:18.70%"></i></div>
+<img class="dog" src="../bilder/miso.webp" alt="">
+<div class="hold"><img src="../bilder/kissen.webp" alt=""></div>
+</div>
+<h1 class="says"><svg viewBox="0 0 24 22" aria-hidden="true"><ellipse cx="4" cy="10" rx="2.6" ry="3.3"/><ellipse cx="9" cy="4.2" rx="2.7" ry="3.7"/><ellipse cx="15" cy="4.2" rx="2.7" ry="3.7"/><ellipse cx="20" cy="10" rx="2.6" ry="3.3"/><path d="M12 9.5c3.4 0 6.6 4 6.6 7.4 0 2.3-1.6 3.6-3.4 3.6-1.3 0-2-.6-3.2-.6s-1.900.6-3.200.6c-1.800 0-3.400-1.300-3.400-3.600 0-3.400 3.200-7.400 6.600-7.400z"/></svg><span id="says">darf ich bei euch im bett schlafen?</span></h1>
+<section class="card" id="ask">
+<div class="two"><button id="yes">Ja</button><button id="no">Nein</button></div>
+<p>Jemand will sich mit dir einen Hund teilen. Deine Antwort bleibt geheim, bis ihr beide geantwortet habt.</p>
+</section>
+<section class="card" id="come" hidden>
+<a class="go" id="open" href="#">In Miso öffnen</a>
+<div class="code"><b id="code"></b><button id="copy">Kopieren</button></div>
+<p id="hint"></p>
+</section>
+<section class="card" id="lost" hidden>
+<h2>In diesem Link fehlt der Code</h2>
+<p>Lass dir die Einladung noch einmal schicken.</p>
+</section>
+<noscript><section class="card"><h2>Die Einladung braucht JavaScript</h2><p>Oder gib den Code aus der Nachricht direkt in Miso ein.</p></section></noscript>
+</main>
+<script>
+{
+  // Sobald es Miso zum Laden gibt: hier den Link aus dem App Store oder von TestFlight eintragen.
+  const STORE = "";
+  const $ = id => document.getElementById(id), phone = /iPhone/.test(navigator.userAgent);
+  // Der Code steht hinter dem #. So verlaesst er das Handy nicht, auch nicht zu GitHub.
+  const read = () => location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  let code = "";
+
+  function show(id) { for (const s of ["ask", "come", "lost"]) $(s).hidden = s !== id; }
+  function start() {
+    code = read();
+    $("says").textContent = code.length === 8 ? "darf ich bei euch im bett schlafen?" : "da fehlt was.";
+    show(code.length === 8 ? "ask" : "lost");
+  }
+  function answer(yes) {
+    $("says").textContent = yes ? "merk ich mir. ich sag’s keinem." : "nicht gehört. ich frag später nochmal.";
+    $("code").textContent = code.slice(0, 4) + "-" + code.slice(4);
+    $("open").href = "miso://dabei/" + code + "?bett=" + (yes ? "ja" : "nein");
+    $("open").hidden = !phone;
+    if (!phone) $("hint").textContent = "Miso läuft auf dem iPhone. Öffne die Einladung dort, oder gib den Code in Miso ein.";
+    else if (STORE) { const a = document.createElement("a"); a.href = STORE; a.textContent = "Miso laden"; $("hint").replaceChildren("Noch kein Miso? ", a, " und danach hierher zurückkommen."); }
+    else $("hint").textContent = "Noch kein Miso? Es ist gerade in der Testphase. Frag, wer dich eingeladen hat.";
+    show("come");
+  }
+  $("yes").onclick = () => answer(true);
+  $("no").onclick = () => answer(false);
+  $("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText($("code").textContent); $("copy").textContent = "Kopiert"; setTimeout(() => $("copy").textContent = "Kopieren", 1800); }
+    catch { getSelection().selectAllChildren($("code")); }
+  };
+  addEventListener("hashchange", start);
+  start();
+}
+</script>
+</body>
+</html>
