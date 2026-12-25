@@ -1,0 +1,55 @@
+/* Startseite: so ruhig wie der Startbildschirm der App. Farben und Masse kommen von dort. */
+:root { color-scheme: light; --ink: #241a3d; --soft: #5c5470; --miso: #5f4bc9; --lav: #8c87eb; --rosa: #fbbcdd;
+  --rund: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif }
+* { box-sizing: border-box; min-width: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { position: relative; margin: 0; background: var(--lav); color: var(--ink); font: 500 19px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; overflow-x: clip }
+h1 { margin: 0; font-family: var(--rund); font-weight: 800; letter-spacing: -.022em; line-height: 1.06; text-wrap: balance }
+
+p { margin: 0; text-wrap: balance }
+a { color: inherit }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 6px }
+
+/* MISO: vier Glaeser, Weiss kam von dir, Rosa von der anderen Person */
+.wort { display: block; width: 100%; height: auto; overflow: visible }
+.wort .leer { fill: rgb(104 92 204 / .5) }
+.wort .f { transform: translateY(calc(var(--l) * -884px)); transition: transform 1.1s cubic-bezier(.3, .9, .3, 1) }
+.wort .welle { animation: welle 7s linear infinite }
+.wort .du .welle { fill: #ecebfa } .wort .ihr .welle { fill: var(--rosa); animation-duration: 9s }
+@keyframes welle { to { transform: translateX(-480px) } }
+
+/* Miso selbst: atmet, blinzelt, freut sich */
+.miso { position: absolute; display: block; padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; aspect-ratio: 1620 / 2175; transform-origin: 50% 100%; animation: atmen 4.4s ease-in-out infinite; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+.miso img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none }
+.miso .lid { left: 18.52%; top: 36.78%; width: 37.04%; height: 12.87%; opacity: 0; animation: blinzeln 5.3s infinite }
+.miso .lacht { opacity: 0; transition: opacity .18s }
+.froh .miso .lacht { opacity: 1 } .froh .miso .lid { visibility: hidden }
+@keyframes atmen { 50% { transform: scaleY(1.007) } }
+@keyframes blinzeln { 0%, 95.5%, 99%, 100% { opacity: 0 } 96.5%, 98% { opacity: 1 } }
+
+/* Ein einziger Bildschirm: sein Name, ein Satz, Miso, der Button auf seiner Brust. --d ist seine Hoehe. */
+.start { position: relative; height: 100vh; height: 100svh; min-height: 340px; overflow: clip; background: linear-gradient(#8984e9, #9c96f0); text-align: center; --d: min(82svh, 118vw); --tief: .07 }
+.start .miso { left: 50%; bottom: calc(var(--d) * -1 * var(--tief)); height: var(--d); margin-left: calc(var(--d) * -.39) }
+.oben { position: absolute; left: 0; right: 0; bottom: calc(var(--d) * (.833 - var(--tief)) + 16px) }
+.oben .wort { width: min(47svh, 560px); margin: 0 auto 16px }
+h1 { font-size: clamp(22px, 2.9svh, 30px); color: #fff; letter-spacing: -.012em; transition: opacity .2s }
+.sagt { opacity: 0; transition: opacity .2s; pointer-events: none } .zeigt .sagt { opacity: 1 } .zeigt h1 { opacity: 0 }
+.oben .sagt { position: absolute; left: 0; right: 0; bottom: -4px }
+.oben .sagt span { display: inline-block; padding: 9px 18px; border-radius: 22px; background: rgb(255 255 255 / .95); font-size: 18px; line-height: 1.3 }
+.laden { position: absolute; z-index: 1; left: 50%; bottom: max(7svh, 40px); transform: translateX(-50%); display: block; padding: 0; border: 0; border-radius: 13px; background: none; cursor: pointer; font: inherit; -webkit-tap-highlight-color: transparent }
+.laden b { transition: transform .18s } .laden:hover b { transform: scale(1.04) } .laden:active b { transform: scale(.97) } /* Apples Knopf darf sich nicht bewegen */
+.laden:focus-visible { outline-color: var(--miso) }
+.laden img { display: block; width: auto; height: clamp(54px, 7.4svh, 72px) }
+.laden b { display: flex; align-items: center; height: clamp(54px, 7.4svh, 72px); padding: 0 24px; border-radius: 16px; background: #000; color: #fff; font: 700 19px/1 var(--rund); white-space: nowrap }
+.sprachen { position: absolute; z-index: 2; top: 14px; right: max(4vw, 20px); display: flex; gap: 20px; font-size: 15px; font-weight: 600 }
+.sprachen a, footer a { display: inline-block; padding: 8px 0; text-decoration: none } .sprachen a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+
+/* Hilfe, Datenschutz, Impressum: ohne eigene Flaeche. Breit unten links, hochkant klein auf Misos Fell unter dem Knopf */
+footer { position: absolute; z-index: 2; left: max(4vw, 20px); bottom: 14px; font-size: 15px; font-weight: 600 }
+footer nav { display: flex; gap: 0 20px }
+
+@media (max-aspect-ratio: 5/4) { footer { left: 50%; bottom: 8px; transform: translateX(-50%); font-size: 13.5px; white-space: nowrap } footer nav { gap: 0 16px } .start .laden { bottom: max(9svh, 58px) } }
+@media (max-aspect-ratio: 3/4) { .start { --tief: 0; --d: min(76svh, 126vw) } .oben .wort { width: min(68vw, 42svh) } h1 { font-size: clamp(24px, 6.6vw, 40px) } }
+@media (max-aspect-ratio: 3/4) and (max-height: 660px) { .start { --d: min(71svh, 126vw) } }
+@media (max-height: 520px) { .oben .wort { margin-bottom: 6px } h1 { font-size: 18px } .start .laden { bottom: 20px } .start .laden img, .start .laden b { height: 46px } }
+@media (prefers-reduced-motion: reduce) { .miso, .miso .lid, .wort .welle { animation: none } .wort .f { transition: none } }
