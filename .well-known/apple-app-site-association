@@ -1,1 +1,1 @@
-{ "applinks": { "details": [ { "appIDs": ["CRM9P8X52Y.app.miso.prototyp"], "components": [ { "/": "/dabei/*", "comment": "Einladung, der Code steht hinter dem #" } ] } ] } }
+{ "applinks": { "details": [ { "appIDs": ["CRM9P8X52Y.app.miso.prototyp"], "components": [ { "/": "/dabei/*", "comment": "Einladung, der Code steht hinter dem #" }, { "/": "/hallo/*", "comment": "Hundemarke auf Misos Ausweis, der Code steht hinter dem #" } ] } ] } }
